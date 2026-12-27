@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.2
+
+- Shorter README and package page. The rules and the command are the same.
+
 ## 0.0.1
 
 First release.

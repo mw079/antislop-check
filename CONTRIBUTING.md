@@ -39,7 +39,7 @@ Write one query file, add one entry to `languages.py` and add its samples to `te
 
 ## Add a rule
 
-Write it once in the file above that fits, check it for every language in `tests/test_languages.py`, put special cases in `tests/test_rules.py` and describe it in `docs/rules.md`.
+Write it once in the file above that fits, check it for every language in `tests/test_languages.py` and put special cases in `tests/test_rules.py`.
 
 - If a rule would need code for one language, change the rule or leave it out.
 - If it needs a word that only one language uses, add the word to that language's file. In a rule, `<print>` stands for the words of the language under review.

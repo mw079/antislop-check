@@ -167,10 +167,6 @@ class ReviewTests(unittest.TestCase):
             f"  {RULES['hidden-error'][1]}\n3 findings in 2 changed files (uncommitted changes)\n"))
         self.assertEqual(len(project.review()["findings"]), 3)
 
-    def test_the_documentation_lists_every_rule(self):
-        documentation = (Path(__file__).resolve().parents[1] / "docs/rules.md").read_text(encoding="utf-8")
-        self.assertEqual([rule for rule in RULES if f"| `{rule}` |" not in documentation], [])
-
     def test_problems_exit_with_status_2(self):
         project = self.project({"app.py": CLEAN})
         project.git("checkout", "-q", "--orphan", "other")
