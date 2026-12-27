@@ -1,0 +1,8 @@
+- id: antislop
+  name: antislop
+  description: Review the staged change with Antislop's deterministic rules.
+  entry: antislop --staged
+  language: python
+  pass_filenames: false
+  require_serial: true
+  stages: [pre-commit]

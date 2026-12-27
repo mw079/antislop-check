@@ -1,0 +1,27 @@
+name: False alarm or missed problem
+description: A rule reported code that is fine, or stayed quiet when it should not
+labels: [rule]
+body:
+  - type: input
+    attributes:
+      label: Rule
+      placeholder: hidden-error
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Language
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: The smallest change that shows it
+      description: The code before and after the change. Leave out private code and secrets.
+      render: diff
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What did you expect, and why?
+    validations:
+      required: true

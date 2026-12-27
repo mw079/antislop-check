@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "antislop-check"
+version = "0.0.1"
+description = "Catches coding agents cutting corners, using deterministic rules"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["ai", "code-quality", "code-review", "coding-agents", "git", "linter", "pre-commit", "static-analysis"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "tree-sitter>=0.25,<0.28",
+    "tree-sitter-language-pack==0.13.0",
+    "tree-sitter-c-sharp>=0.25,<0.26",  # older ones know no documentation comments
+]
+
+[project.urls]
+Source = "https://github.com/mw079/antislop-check"
+Changelog = "https://github.com/mw079/antislop-check/blob/main/CHANGELOG.md"
+Issues = "https://github.com/mw079/antislop-check/issues"
+
+[project.scripts]
+antislop = "antislop.__main__:main"
+antislop-check = "antislop.__main__:main"  # so that `uvx antislop-check` works
+
+[tool.hatch.build.targets.wheel]
+packages = ["antislop"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["antislop", "tests", "docs", "CHANGELOG.md"]  # besides this file, README.md and LICENSE
